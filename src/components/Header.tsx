@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Logo from "@/app/icon.png";
 
 const links = [
@@ -91,7 +91,7 @@ export default function Header() {
 
           <div className="flex items-center gap-2 sm:gap-4">
             <a className="talk" href="#contact" onClick={() => setOpen(false)}>
-              Let&apos;s talk <ArrowUpRight size={17} />
+              Let&apos;s talk
             </a>
             <button
               ref={toggle}
