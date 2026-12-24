@@ -133,6 +133,7 @@ function ContactSection() {
           <a
             href="https://github.com/husseinabourida17-hue"
             className="mt-5 inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-sky-300 underline-offset-4 hover:underline"
+            target="_blank"
           >
             GitHub <ArrowUpRight size={16} aria-hidden />
           </a>
@@ -146,7 +147,8 @@ function ContactSection() {
             if (status !== "sending") setStatus("idle");
             const field = event.target;
             if (
-              (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) &&
+              (field instanceof HTMLInputElement ||
+                field instanceof HTMLTextAreaElement) &&
               field.validity.valid
             ) {
               for (const toast of toasts) {
