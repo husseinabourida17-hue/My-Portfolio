@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 
 function seededRandom(seed: number) {
   const x = Math.sin(seed * 12.9898) * 43758.5453;
@@ -8,12 +8,7 @@ function seededRandom(seed: number) {
 }
 
 export default function Stars() {
-  const background = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
-    const element = background.current;
-    if (!element) return;
-
     // Repeat a small tile instead of rendering thousands of individual spans.
     const tile = document.createElement("canvas");
     const ctx = tile.getContext("2d");
@@ -33,15 +28,21 @@ export default function Stars() {
       );
       ctx.fill();
     }
-    element.style.backgroundImage = "url(" + tile.toDataURL() + ")";
+    const root = document.documentElement.style;
+    root.setProperty("--portfolio-stars", `url(${tile.toDataURL()})`);
+    return () => {
+      root.removeProperty("--portfolio-stars");
+    };
   }, []);
 
   return (
     <div
-      ref={background}
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 opacity-60 sm:opacity-80 lg:opacity-100"
-      style={{ backgroundSize: "768px 768px" }}
+      style={{
+        backgroundImage: "var(--portfolio-stars, none)",
+        backgroundSize: "768px 768px",
+      }}
     />
   );
 }

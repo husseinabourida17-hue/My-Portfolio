@@ -33,7 +33,10 @@ export default function Header() {
       const current = sections
         .filter((el) => el.getBoundingClientRect().top <= top)
         .pop();
-      setActive("#" + (current?.id || "home"));
+      const atBottom =
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 1;
+      setActive(atBottom ? "#contact" : "#" + (current?.id || "home"));
       document.documentElement.toggleAttribute(
         "data-scrolled",
         window.scrollY > 24,
@@ -41,8 +44,10 @@ export default function Header() {
     }
     scroll();
     window.addEventListener("scroll", scroll, { passive: true });
+    window.addEventListener("resize", scroll);
     return () => {
       observer.disconnect();
+      window.removeEventListener("resize", scroll);
       window.removeEventListener("scroll", scroll);
     };
   }, []);
@@ -90,7 +95,12 @@ export default function Header() {
           </div>
 
           <div className="flex items-center gap-2 sm:gap-4">
-            <a className="talk" href="#contact" onClick={() => setOpen(false)}>
+            <a
+              className="talk"
+              href="#contact"
+              aria-current={active === "#contact" ? "location" : undefined}
+              onClick={() => setOpen(false)}
+            >
               Let&apos;s talk
             </a>
             <button

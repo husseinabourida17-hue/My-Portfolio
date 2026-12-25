@@ -103,12 +103,21 @@ main > div[aria-hidden] {
 }
 .talk {
   padding: 0 20px;
-  border: 1px solid #aabfff66;
+  border: 1px solid #addaff99;
   border-radius: 30px;
-  background: #0f152638;
+  background: transparent;
+  transition:
+    border-color 0.4s var(--ease),
+    box-shadow 0.4s var(--ease);
 }
-.talk:hover {
-  border-color: var(--ice);
+.talk:hover,
+.talk[aria-current] {
+  border-color: #c7e8ff;
+}
+.talk[aria-current] {
+  box-shadow:
+    0 0 6px #9fccff40,
+    0 0 18px #9fccff24;
 }
 :is(.talk, .actions a, #project-preview a, #contact a) svg {
   transition: transform 0.45s var(--ease);
